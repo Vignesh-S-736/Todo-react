@@ -1,0 +1,294 @@
+/* =========================================
+   Revised Professional Design (Layout Corrected)
+   ========================================= */
+
+/* -----------------------------------------
+   1. Root Variables & Modern Reset
+   ----------------------------------------- */
+:root {
+    /* Refined Color Palette */
+    --primary-dark: #1A2E35;
+    --primary-accent: #4FD1C5;
+    --primary-accent-dark: #38A196;
+    --background-light: #F7FAFC;
+    --card-background: #FFFFFF;
+    --text-primary: #2D3748;
+    --text-secondary: #718096;
+    --border-color: #E2E8F0;
+    --shadow-color-light: rgba(45, 55, 72, 0.1);
+    --shadow-color-hover: rgba(45, 55, 72, 0.15);
+
+    /* Typography */
+    --font-family-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-size-base: 16px;
+    --font-size-header: 1.5rem;
+    --font-size-task: 1.1rem;
+    --font-size-input: 1rem;
+
+    /* Spacing & Sizing */
+    --spacing-unit: 8px;
+    --border-radius-main: 10px;
+    --transition-speed: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Palette 2: Calm & Focused */
+:root {
+    --primary-dark: #364F6B;       /* Slate Blue */
+    --primary-accent: #60A5FA;      /* Soft Sky Blue */
+    --primary-accent-dark: #3B82F6; /* Brighter Blue for Hover */
+    --background-light: #F8F9FA;    /* Off-White */
+    --card-background: #FFFFFF;     /* White */
+    --text-primary: #1F2937;        /* Dark Slate */
+    --text-secondary: #6B7280;      /* Medium Gray */
+    --border-color: #E5E7EB;        /* Light Gray Border */
+    --shadow-color-light: rgba(31, 41, 55, 0.08);
+    --shadow-color-hover: rgba(31, 41, 55, 0.12);
+}
+/* Palette 3: Warm & Inviting */
+:root {
+    --primary-dark: #7C4A2B;       /* Deep Terracotta */
+    --primary-accent: #F97316;      /* Warm Orange */
+    --primary-accent-dark: #EA580C; /* Darker Orange for Hover */
+    --background-light: #FEFBF6;    /* Cream */
+    --card-background: #FFFFFF;     /* White */
+    --text-primary: #422006;        /* Dark Brown */
+    --text-secondary: #8D5B3A;      /* Lighter Brown */
+    --border-color: #F3EAE2;        /* Soft Border */
+    --shadow-color-light: rgba(124, 74, 43, 0.1);
+    --shadow-color-hover: rgba(124, 74, 43, 0.15);
+}
+/* Palette 1: Modern & Energetic */
+:root {
+    --primary-dark: #4C51BF;       /* Deep Indigo */
+    --primary-accent: #38B2AC;      /* Bright Teal */
+    --primary-accent-dark: #319795; /* Darker Teal for Hover */
+    --background-light: #F7FAFC;    /* Very Light Gray */
+    --card-background: #FFFFFF;     /* White */
+    --text-primary: #2D3748;        /* Dark Charcoal */
+    --text-secondary: #718096;      /* Medium Gray */
+    --border-color: #E2E8F0;        /* Light Gray Border */
+    --shadow-color-light: rgba(45, 55, 72, 0.1);
+    --shadow-color-hover: rgba(45, 55, 72, 0.15);
+}
+/* Modern Reset */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: var(--font-family-main);
+    background-color: var(--background-light);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* -----------------------------------------
+   2. Main App Layout & Header
+   ----------------------------------------- */
+.App {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background: var(--primary-dark);
+    color: var(--background-light);
+    padding: calc(var(--spacing-unit) * 2) 0;
+    text-align: center;
+    font-size: var(--font-size-header);
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid var(--primary-accent);
+    z-index: 10;
+}
+
+/* -----------------------------------------
+   3. Main Content & Form Container
+   ----------------------------------------- */
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(var(--spacing-unit) * 4) var(--spacing-unit);
+    width: 100%;
+}
+
+/* A wrapper for forms to control their max-width and spacing */
+.form-container {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: calc(var(--spacing-unit) * 4);
+}
+
+/* -----------------------------------------
+   4. Corrected Form & Input Styling
+   ----------------------------------------- */
+.AddForm {
+    display: flex;
+    gap: calc(var(--spacing-unit) * 1.5);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.Search {
+    width: 100%;
+}
+
+input[type="text"] {
+    /* Let the input field grow to fill available space */
+    flex-grow: 1;
+    width: 100%; /* Default width */
+    height: 50px;
+    padding: 0 calc(var(--spacing-unit) * 2);
+    font-size: var(--font-size-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-main);
+    background: var(--card-background);
+    transition: all var(--transition-speed);
+}
+input[type="text"]::placeholder {
+    color: var(--text-secondary);
+}
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.4);
+}
+
+/* -----------------------------------------
+   5. Corrected Add Button
+   ----------------------------------------- */
+.AddForm button {
+    flex-shrink: 0;
+    width: 80px; 
+    height: 50px;
+    border-radius: var(--border-radius-main);
+    border: none;
+    background: var(--primary-accent);
+    color: var(--primary-dark);
+    font-size: 2rem; /* Larger '++' */
+    font-weight: bold;
+    line-height: 1; /* Center the '++' vertically */
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 10px rgba(79, 209, 197, 0.3);
+
+}
+
+.AddForm button:hover {
+    background: var(--primary-accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(79, 209, 197, 0.4);
+}
+
+.AddForm button:active {
+    transform: translateY(-1px);
+}
+
+/* -----------------------------------------
+   6. Task List with Enhanced Animations
+   ----------------------------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 600px;
+}
+
+ul li {
+    background: var(--card-background);
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 2.5);
+    border-radius: var(--border-radius-main);
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px var(--shadow-color-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+ul li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--shadow-color-hover);
+}
+/* Style for completed tasks */
+ul li input[type="checkbox"]:checked + label {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+ul li input[type="checkbox"] {
+    height: 20px;
+    width: 20px;
+    cursor: pointer;
+    margin-right: calc(var(--spacing-unit) * 2);
+    accent-color: var(--primary-accent);
+}
+
+ul li label {
+    flex-grow: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+ul li svg {
+    margin-left: var(--spacing-unit) * 2;
+    cursor: pointer;
+    color: #A0AEC0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+ul li svg:hover {
+    color: #E53E3E;
+    transform: scale(1.2);
+}
+
+/* -----------------------------------------
+   7. Footer & Empty State
+   ----------------------------------------- */
+.Empty {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-top: calc(var(--spacing-unit) * 4);
+}
+footer {
+    width: 100%;
+    text-align: center;
+    background-color: var(--background-light);
+    color: var(--text-secondary);
+    padding: calc(var(--spacing-unit) * 2);
+    border-top: 1px solid var(--border-color);
+    margin-top: auto; /* Push footer to the bottom */
+}
+/* =========================================
+   CSS With Revised Footer Color
+   ========================================= */
+
+/* ... (all other CSS from the previous response remains the same) ... */
+
+/* -----------------------------------------
+   8. Footer & Empty State
+   ----------------------------------------- */
+.Empty {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-top: calc(var(--spacing-unit) * 4);
+}
+
+footer {
+    width: 100%;
+    text-align: center;
+    /* CHANGED: Matching the header for a cohesive look */
+    background-color: var(--primary-dark);
+    color: #A0AEC0; /* Softer text color for contrast on dark bg */
+    padding: calc(var(--spacing-unit) * 2);
+    margin-top: auto;
+    font-weight: 500;
+}
